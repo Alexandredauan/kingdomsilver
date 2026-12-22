@@ -1,0 +1,9 @@
+<header>
+  <app-logo />
+  <p class="slogan">Prata 925 de verdade</p>
+  <nav>
+    <button type="button" class="btn btn-topo" (click)="tema.trocar()">{{ tema.escuro() ? 'Modo claro' : 'Modo escuro' }}</button>
+    <app-login />
+    <app-cart-dialog />
+  </nav>
+</header>

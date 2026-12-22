@@ -1,0 +1,27 @@
+<section class="topo">
+  <div class="marca"><img src="fotos/logo.png" alt="Logo Prata do Reino"></div>
+  <div>
+    <p class="selo">Quem somos</p>
+    <h1>Elegância e estilo para o seu visual cristão</h1>
+    <p>A Prata do Reino foi criada para trazer um pouco mais de elegância e estilo ao seu visual, com joias em prata 925.</p>
+    <a class="btn btn-neon" routerLink="/">Ver catálogo</a>
+  </div>
+</section>
+
+
+<section class="equipe">
+  <p class="selo">Nossa equipe</p>
+  <h2>Quem está por trás da loja</h2>
+  <div class="cartoes">
+    @for (p of equipe; track p.nome) {
+      <article>
+        <div class="retrato"><img [src]="'fotos/' + p.foto + '.png'" [alt]="p.nome"></div>
+        <div class="dados">
+          <h3>{{ p.nome }}</h3>
+          <p class="cargo">{{ p.cargo }}</p>
+          <p>{{ p.bio }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

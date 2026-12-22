@@ -1,0 +1,10 @@
+<h2>Deixe seu feedback</h2>
+<p>Conte como foi sua experiência. A mensagem vai direto para a loja pelo WhatsApp.</p>
+<input #nome class="form-control mb-2" aria-label="Seu nome" placeholder="Seu nome">
+<select #nota class="form-select mb-2" aria-label="Nota">
+  <option value="">Sua nota</option>
+  @for (n of [5, 4, 3, 2, 1]; track n) { <option [value]="n">{{ n }} de 5</option> }
+</select>
+<textarea #texto class="form-control mb-2" rows="4" maxlength="500" aria-label="Seu comentário" placeholder="Seu comentário"></textarea>
+@if (erro()) { <p role="alert" class="erro">{{ erro() }}</p> }
+<button type="button" class="btn btn-neon w-100" (click)="enviar(nome.value.trim(), nota.value, texto.value.trim())">Enviar pelo WhatsApp</button>

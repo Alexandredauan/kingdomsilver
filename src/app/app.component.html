@@ -1,0 +1,9 @@
+<app-cabecalho />
+<main class="container py-4">
+  <nav class="menu mb-4" aria-label="Seções do site">
+    <a class="btn filtro" routerLink="/" routerLinkActive [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Loja</a>
+    <a class="btn filtro" routerLink="/quem-somos" routerLinkActive ariaCurrentWhenActive="page">Quem somos</a>
+    <a class="btn filtro" routerLink="/feedback" routerLinkActive ariaCurrentWhenActive="page">Feedback</a>
+  </nav>
+  <router-outlet />
+</main>

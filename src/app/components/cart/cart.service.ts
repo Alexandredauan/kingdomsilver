@@ -1,7 +1,7 @@
+import { Item } from '../../interfaces/cart-item.interface';
 import { Injectable, computed, signal } from '@angular/core';
-import { gravar, ler } from './data';
+import { gravar, ler } from '../../shared/utils/storage';
 
-export interface Item { nome: string; preco: number; detalhe: string; }
 
 @Injectable({ providedIn: 'root' })
 export class CartService {

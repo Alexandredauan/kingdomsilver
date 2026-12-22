@@ -1,0 +1,8 @@
+<div class="filtros" role="group" aria-label="Filtrar por categoria">
+  @for (c of categorias; track c) {
+    <button type="button" class="btn filtro" [attr.aria-pressed]="filtro() === c" (click)="filtro.set(c)">{{ c }}</button>
+  }
+</div>
+<div class="grade">
+  @for (p of lista(); track p.id) { <app-product-card [produto]="p" /> }
+</div>

@@ -29,3 +29,4 @@ dialog { width:min(440px,94vw); background:var(--caixa); color:var(--txt); borde
 dialog::backdrop { background:#000b; }
 .item { display:flex; justify-content:space-between; border-bottom:1px solid var(--borda); padding:.5rem 0; }
 :focus-visible { outline:3px solid var(--turq) !important; outline-offset:2px; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

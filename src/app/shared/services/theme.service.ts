@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { gravar, ler } from './data';
+import { gravar, ler } from '../utils/storage';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {

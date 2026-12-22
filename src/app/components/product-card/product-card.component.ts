@@ -1,32 +1,14 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { CartService } from './cart.service';
-import { Produto, brl } from './data';
+import { CartService } from '../cart/cart.service';
+import { Produto } from '../../interfaces/product.interface';
+import { brl } from '../../shared/data/products';
 
 @Component({
   selector: 'app-product-card',
-  styles: `.foto-real { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }`,
-  template: `
-    @let p = produto();
-    @if (p.foto) {
-      <img class="foto-real" [src]="'fotos/' + p.foto" [alt]="p.nome" loading="lazy">
-    } @else {
-      <div class="foto" [attr.data-cat]="p.categoria" role="img" [attr.aria-label]="'Foto em breve: ' + p.nome"><i></i><small>Foto em breve</small></div>
-    }
-    <h3>{{ p.nome }}</h3>
-    <p class="preco">{{ preco }}</p>
-    @for (rotulo of campos(); track rotulo) {
-      <select #s class="form-select mb-2" [attr.aria-label]="rotulo + ' de ' + p.nome" (change)="escolher($index, s.value)">
-        <option value="">{{ rotulo }}</option>
-        @for (t of tamanhos(); track t) { <option [value]="t" [selected]="escolhas()[$index] === t">{{ t }}</option> }
-      </select>
-    }
-    @if (grava()) {
-      <input #g class="form-control mb-2" maxlength="25" placeholder="Gravação (a combinar)" [attr.aria-label]="'Gravação opcional em ' + p.nome">
-    }
-    @if (erro()) { <p role="alert" class="erro">Escolha o tamanho antes de adicionar.</p> }
-    <button type="button" class="btn btn-neon mt-auto" (click)="adicionar()">{{ ok() ? 'Adicionado. Adicionar outro' : 'Adicionar à sacola' }}</button>`,
+  styleUrl: './product-card.component.scss',
+  templateUrl: './product-card.component.html',
 })
-export class ProductCard {
+export class ProductCardComponent {
   readonly produto = input.required<Produto>();
   private readonly cart = inject(CartService);
   protected readonly escolhas = signal<string[]>([]);

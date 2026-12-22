@@ -1,13 +1,14 @@
+import { Conta, Usuario } from '../../interfaces/user.interface';
 import { Injectable, signal } from '@angular/core';
-import { gravar, ler } from './data';
+import { gravar, ler } from '../../shared/utils/storage';
 
-export interface Usuario { nome: string; email: string; }
-interface Conta extends Usuario { senha: string; }
 
 /** MODO DE TESTE: não é seguro. Troque o conteúdo desta classe por Firebase, Supabase ou API própria. */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  readonly usuario = signal<Usuario | null>(ler<Usuario | null>('ks-sessao', null));
+  readonly usuario = signal<Usuario | null>(null);
+
+  initUser() { this.usuario.set(ler<Usuario | null>('ks-sessao', null)); }
 
   async criar(nome: string, email: string, senha: string): Promise<void> {
     const contas = ler<Conta[]>('ks-contas', []);
