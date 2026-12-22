@@ -1,0 +1,39 @@
+<header>
+  <svg class="logo" viewBox="0 0 360 240" role="img" aria-label="Prata. Kingdom Silver">
+    <path d="M42 4 80 42 42 80 4 42Z" fill="none" stroke="#5b7cff" stroke-width="1.5" />
+    <text x="8" y="49" font-family="'Bowlby One', Impact, sans-serif" font-size="17" fill="#fff">PRATA</text>
+    <g transform="rotate(-14 180 82)" fill="none" stroke="#2f8cff" stroke-width="7">
+      <ellipse cx="180" cy="82" rx="112" ry="23" />
+      <circle cx="180" cy="75" r="60" fill="#0b1250" stroke-width="3" />
+      <path d="M68 82A112 23 0 0 0 292 82" />
+    </g>
+    <path d="M200 36q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14ZM222 62q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z"
+      fill="#fff" />
+    <text x="180" y="163" text-anchor="middle" textLength="300" lengthAdjust="spacingAndGlyphs"
+      font-family="'Bowlby One', Impact, sans-serif" font-size="60" fill="#3b6dff" stroke="#000" stroke-width="8"
+      paint-order="stroke">Kingdom</text>
+    <text x="338" y="124" font-size="44" fill="#2f8cff">*</text>
+    <g fill="#000" stroke="#8fd0ff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+      <text x="180" y="206" text-anchor="middle" textLength="230" lengthAdjust="spacingAndGlyphs"
+        font-family="'Permanent Marker', cursive" font-size="60">SILVER</text>
+    </g>
+  </svg>
+  <p class="slogan">Prata 925 de verdade</p>
+  <nav>
+    <button type="button" class="btn btn-topo" (click)="tema.trocar()">{{ tema.escuro() ? 'Modo claro' : 'Modo escuro'
+      }}</button>
+    <app-login />
+    <app-cart-dialog />
+  </nav>
+</header>
+<main class="container py-4">
+  <div class="filtros" role="group" aria-label="Filtrar por categoria">
+    @for (c of categorias; track c) {
+    <button type="button" class="btn filtro" [attr.aria-pressed]="filtro() === c" (click)="filtro.set(c)">{{ c
+      }}</button>
+    }
+  </div>
+  <div class="grade">
+    @for (p of lista(); track p.id) { <app-product-card [produto]="p" /> }
+  </div>
+</main>
