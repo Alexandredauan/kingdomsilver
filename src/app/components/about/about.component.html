@@ -15,7 +15,7 @@
   <div class="cartoes">
     @for (p of equipe; track p.nome) {
       <article>
-        <div class="retrato"><img [src]="'fotos/' + p.foto + '.png'" [alt]="p.nome"></div>
+        <div class="retrato"><img [src]="'fotos/' + p.foto + '.png' " [alt]="p.nome"></div>
         <div class="dados">
           <h3>{{ p.nome }}</h3>
           <p class="cargo">{{ p.cargo }}</p>

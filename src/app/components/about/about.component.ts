@@ -11,7 +11,7 @@ export class AboutComponent {
 
   protected readonly equipe = [
     {
-      foto: 'dauan', nome: 'Alexandre Dauan', cargo: 'Fundador e proprietário',
+      foto: 'Alexandre', nome: 'Alexandre Dauan', cargo: 'Fundador e proprietário',
       bio: 'Alexandre é o fundador e idealizador do projeto. Estudante de Educação Física, atua como estagiário na Smart Fit e também integra a equipe de TI. Com formação prevista para daqui a dois anos, une a paixão pelo esporte, a visão estratégica de negócio e o conhecimento técnico para construir e impulsionar o Corredor por Esporte.'
     },
     {
